@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HomeFinder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #e8e8e8;
+            padding: auto;
+        }
+
+        .main-table {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-collapse: collapse;
+
+            min-height: 100vh;
+        }
+
+        .top-header {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .nav-bar {
+            background: #34495e;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .nav-bar a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #f2f2f2;
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .content-area {
+            padding: 20px;
+
+        }
+
+        .right-panel {
+            background: #fafafa;
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .search-box {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box input,
+        .search-box select {
+            width: 100px;
+            padding: 6px;
+            margin: 4px;
+        }
+
+
+
+        .house-table td {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 250px;
+            vertical-align: top;
+        }
+
+        .house-table img {
+            width: 230px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .panel {
+            border: 1px solid #ccc;
+            background: white;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            grid-area: footer;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        input[type="text"] {
+            width: 200px;
+            padding: 6px;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-areas:
+                    "header"
+                    "nav"
+                    "content"
+                    "sidebar"
+                    "right"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+
+            .nav-bar a {
+                display: block;
+                margin: 8px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar,
+            .content-area,
+            .right-panel,
+            .house-table {
+                width: 100%;
+                display: block;
+            }
+
+            .house-table tbody tr,
+            .house-table tbody {
+                width: 100%;
+                display: block;
+            }
+
+            .house-table tr td {
+                width: 100%;
+                display: block;
+            }
+            .house-table tbody tr td img {
+                width: 100%;
+            }
+            .main-table tr td .btn {
+                width:100%;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <table class="main-table" border="0">
+
+        <tr>
+            <td colspan="3" class="top-header">
+                <h1>HomeFinder</h1>
+                <p>Find your dream home</p>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3" class="nav-bar">
+                <a href="#">Home</a>
+                <a href="#">Listings</a>
+                <a href="#">Agents</a>
+                <a href="#">Contact</a>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- Left sidebar -->
+            <td class="sidebar">
+                <h3>Tools</h3>
+                <button class="btn" onclick="refreshListings()">Refresh Listings</button>
+                <br><br>
+                <button class="btn" onclick="clearFavorites()">Clear Favorites</button>
+            </td>
+
+            <!-- Main content -->
+            <td class="content-area">
+
+                <div class="search-box">
+                    <h2>Search Homes</h2>
+                    <input type="text" placeholder="City">
+                    <select>
+                        <option>Any Price</option>
+                        <option>Under $200,000</option>
+                        <option>$200,000 – $400,000</option>
+                        <option>$400,000 – $600,000</option>
+                    </select>
+                    <select>
+                        <option>Any Bedrooms</option>
+                        <option>1+</option>
+                        <option>2+</option>
+                        <option>3+</option>
+                    </select>
+                    <button class="btn">Search</button>
+                </div>
+
+                <table class="house-table">
+                    <tr>
+                        <td>
+                            <img
+                                src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80">
+                            <h3>3-Bedroom Family Home</h3>
+                            <p>Winnipeg, MB</p>
+                            <p>3 beds • 2 baths • 1,800 sqft</p>
+                            <p class="price">$325,000</p>
+                            <button class="btn" onclick="addFavorite('Family Home')">
+                                Add to Favorites
+                            </button>
+                        </td>
+
+                        <td>
+                            <img
+                                src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80">
+                            <h3>Modern Downtown Condo</h3>
+                            <p>Toronto, ON</p>
+                            <p>2 beds • 1 bath • 900 sqft</p>
+                            <p class="price">$520,000</p>
+                            <button class="btn" onclick="addFavorite('Downtown Condo')">
+                                Add to Favorites
+                            </button>
+                        </td>
+
+                        <td>
+                            <img
+                                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80">
+                            <h3>Luxury Lakefront Villa</h3>
+                            <p>Kelowna, BC</p>
+                            <p>4 beds • 3 baths • 3,200 sqft</p>
+                            <p class="price">$1,150,000</p>
+                            <button class="btn" onclick="addFavorite('Lakefront Villa')">
+                                Add to Favorites
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+
+            <!-- Right panel -->
+            <td class="right-panel">
+                <div class="panel">
+                    <h3>Favorite Homes</h3>
+                    <div id="favoriteList"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Contact Agent</h3>
+                    <input type="text" placeholder="Your Name"><br>
+                    <input type="text" placeholder="Phone"><br>
+                    <button class="btn" onclick="contactAgent()">Send Inquiry</button>
+                    <div id="contactStatus"></div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3" class="footer">
+                &copy; 2026 HomeFinder
+            </td>
+        </tr>
+
+    </table>
+
+    <script>
+        let favorites = [];
+
+        function addFavorite(home) {
+            favorites.push(home);
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById("favoriteList");
+            container.innerHTML = "";
+
+            favorites.forEach(f => {
+                const div = document.createElement("div");
+                div.textContent = f;
+                container.appendChild(div);
+            });
+        }
+
+        function clearFavorites() {
+            favorites = [];
+            renderFavorites();
+        }
+
+        function refreshListings() {
+            alert("Listings refreshed");
+        }
+
+        function contactAgent() {
+            document.getElementById("contactStatus").textContent =
+                "Agent will contact you shortly.";
+        }
+    </script>
+
+</body>
+
+</html>
